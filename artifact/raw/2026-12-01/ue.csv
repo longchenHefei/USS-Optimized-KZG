@@ -1,0 +1,33 @@
+suite,scheme,n,k_or_size,op,ms,bytes,notes
+ue,AES-GCM,1,4096,enc,0.0139,4156,
+ue,AES-GCM,1,4096,dec,0.0096,4096,
+ue,AES-GCM,1,4096,reenc_naive,0.0026,4112,client reencrypt
+ue,Nested-AES,1,4096,enc,0.0046,4124,
+ue,Nested-AES,1,4096,upd,0.0048,4152,epoch=2
+ue,Nested-AES,1,4096,dec,0.0062,4096,epochs=2
+ue,RISE-G1,1,48,enc,0.2321,96,
+ue,RISE-G1,1,48,dec,0.1087,48,
+ue,RISE-G1,1,48,upd,0.2574,96,
+ue,SHINE0,1,32,enc,0.0250,32,
+ue,SHINE0,1,32,dec,0.0371,32,
+ue,SHINE0,1,32,upd,0.0181,32,
+ue,ReCrypt-KHPRF,1,4096,enc,3.9677,8208,
+ue,ReCrypt-KHPRF,1,4096,dec,0.7586,4096,
+ue,ReCrypt-KHPRF,1,4096,upd,4.0075,8208,
+ue,AES-GCM,1,1048576,enc,0.8171,1048636,
+ue,AES-GCM,1,1048576,dec,0.9550,1048576,
+ue,AES-GCM,1,1048576,reenc_naive,0.7607,1048592,client reencrypt
+ue,Nested-AES,1,1048576,enc,1.0815,1048604,
+ue,Nested-AES,1,1048576,upd,1.1087,1048632,epoch=2
+ue,Nested-AES,1,1048576,dec,1.5422,1048576,epochs=2
+ue,ReCrypt-KHPRF,1,1048576,enc,1014.9464,2097168,
+ue,ReCrypt-KHPRF,1,1048576,dec,204.6595,1048576,
+ue,ReCrypt-KHPRF,1,1048576,upd,1103.2298,2097168,
+ue,AES-GCM,1,104857600,enc,93.3987,104857660,
+ue,AES-GCM,1,104857600,dec,92.8851,104857600,
+ue,AES-GCM,1,104857600,reenc_naive,86.5080,104857616,client reencrypt
+ue,Nested-AES,1,104857600,enc,123.7261,104857628,
+ue,Nested-AES,1,104857600,upd,121.0021,104857656,epoch=2
+ue,Nested-AES,1,104857600,dec,216.0484,104857600,epochs=2
+ue,ReCrypt-KHPRF,1,104857600,enc_est,109985.0417,209716800,measured 1MB then x100
+ue,ReCrypt-KHPRF,1,104857600,upd_est,103038.9828,0,measured 1MB then x100

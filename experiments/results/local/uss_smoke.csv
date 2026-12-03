@@ -1,0 +1,11 @@
+suite,scheme,n,k_or_size,op,ms,bytes,notes
+uss,KHVC-USS-shared,8,4096,pargen,2.2241,672,small
+uss,KHVC-USS-shared,8,4096,store,831.2798,8471360,small
+uss,KHVC-USS-shared,8,4096,rev,51.8316,4096,small
+uss,KHVC-USS-shared,8,4096,fileup,161.9275,1058944,small
+uss,KHVC-USS-shared,8,4096,keyup,18782.0323,68161648,small
+uss,KHVC-USS-shared,32,4096,pargen,10.3566,1824,small
+uss,KHVC-USS-shared,32,4096,store,3272.1667,33885440,small
+uss,KHVC-USS-shared,32,4096,rev,51.9881,4096,small
+uss,KHVC-USS-shared,32,4096,fileup,170.8819,1058944,small
+uss,KHVC-USS-shared,32,4096,keyup,49751.1571,68161648,small

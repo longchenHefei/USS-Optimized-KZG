@@ -1,0 +1,7 @@
+threads_requested=20 available_parallelism=20 arkworks_parallel=on
+HVC n=64
+HVC n=256
+HVC n=1024
+HVC n=4096
+HVC n=16384
+wrote /mnt/c/Users/Lenovo/Desktop/work/UE/密码学报/artifact/raw/2026-12-03/hvc.csv

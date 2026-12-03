@@ -1,6 +1,6 @@
 //! USS with a client-local KHVC stub and a Ring-LWR body with RLWE mask headers.
 //! All files share the public block-polynomial sequence. Each file has an
-//! independent encrypted mask, and KeyUp adds a fresh mask to each file.
+//! independent encrypted mask. KeyUp adds a fresh mask and wide noise to each file.
 
 use crate::hdr::{self, HdrCt, HdrPk, HdrSk, SwitchKey};
 use crate::khvc::{hash_to_fr, Commitment, Khvc, Opening};
@@ -302,6 +302,8 @@ pub fn rotate_repository<R: RngCore>(
         let switched = hdr::keyswitch(&token.switch_key, &record.mask);
         let fresh = hdr::encrypt(&token.new_header_pk, &mask_delta, rng);
         record.mask = hdr::add(&switched, &fresh);
+        // Rotation-local wide noise. It is not part of the epoch token.
+        hdr::add_wide_noise(&mut record.mask, rng);
     }
 }
 
@@ -600,7 +602,8 @@ mod tests {
         first.rerandomize(&pp, first_delta, &mut rng);
         second.rerandomize(&pp, second_delta, &mut rng);
 
-        assert_eq!(token.bytes(), 282_704);
+        // 80 B RISE + 4096 B body Δ + 64 MiB switching key + 1 MiB header key.
+        assert_eq!(token.bytes(), 68_161_616);
         assert_eq!(left.files[0].body_len, before.body_len);
         assert_ne!(left.files[0].body, before.body);
         assert_ne!(left.files[0].mask.c1, before.mask.c1);

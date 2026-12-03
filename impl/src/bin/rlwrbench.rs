@@ -27,7 +27,39 @@ fn median(mut xs: Vec<f64>) -> (f64, f64, f64) {
     (med, p10, p90)
 }
 
+fn note_threads() {
+    let requested = std::env::var("RAYON_NUM_THREADS").unwrap_or_else(|_| "unset".into());
+    let available = std::thread::available_parallelism()
+        .map(|n| n.get().to_string())
+        .unwrap_or_else(|_| "unknown".into());
+    eprintln!(
+        "threads_requested={requested} available_parallelism={available} ring_lwr_ntt=single_threaded arkworks_parallel=on"
+    );
+}
+
+fn dump_iters(size: usize, op: &str, samples: &[f64]) {
+    let Some(path) = std::env::var_os("USS_ITER_CSV") else {
+        return;
+    };
+    let path = std::path::PathBuf::from(path);
+    if let Some(parent) = path.parent() {
+        let _ = std::fs::create_dir_all(parent);
+    }
+    let new_file = !path.exists();
+    let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(&path) else {
+        return;
+    };
+    use std::io::Write;
+    if new_file {
+        let _ = writeln!(f, "scheme,size,op,iteration,elapsed_ms,is_warmup");
+    }
+    for (i, v) in samples.iter().enumerate() {
+        let _ = writeln!(f, "Ring-LWR,{size},{op},{i},{v:.6},0");
+    }
+}
+
 fn main() {
+    note_threads();
     let quick = std::env::args().any(|a| a == "--quick");
     let sizes: Vec<usize> = if quick {
         vec![4 * 1024]
@@ -102,6 +134,7 @@ fn main() {
         }
 
         for (op, samples) in [("enc", enc_s), ("upd", upd_s), ("dec", dec_s)] {
+            dump_iters(size, op, &samples);
             let (med, p10, p90) = median(samples.clone());
             let ns = med * 1e6 / size as f64;
             let mbps = (size as f64 / 1e6) / (med / 1e3);
@@ -118,7 +151,12 @@ fn main() {
         ));
     }
 
-    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../experiments/results/rlwr_ue.csv");
+    let path = std::env::var("USS_SUMMARY_CSV").unwrap_or_else(|_| {
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../experiments/results/rlwr_ue.csv")
+            .display()
+            .to_string()
+    });
     std::fs::write(&path, rows.join("\n") + "\n").expect("write csv");
-    println!("\nwrote {}", path.display());
+    println!("\nwrote {path}");
 }

@@ -1,0 +1,1 @@
+threads_requested=20 available_parallelism=20 ring_lwr_ntt=single_threaded arkworks_parallel=on

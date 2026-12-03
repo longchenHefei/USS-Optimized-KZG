@@ -1,0 +1,10 @@
+threads_requested=20 available_parallelism=20 arkworks_parallel=on
+RISE size=4096 blocks=86 reps=15
+RISE size=65536 blocks=1366 reps=5
+RISE size=1048576 blocks=21846 reps=3
+SHINE0 size=4096 blocks=128 reps=15
+SHINE0 size=65536 blocks=2048 reps=5
+SHINE0 size=1048576 blocks=32768 reps=3
+AES/Nested/KHPRF size=4096 reps=21
+AES/Nested/KHPRF size=65536 reps=21
+AES/Nested/KHPRF size=1048576 reps=7

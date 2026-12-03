@@ -1,0 +1,7 @@
+threads_requested=20 available_parallelism=20 arkworks_parallel=on
+USS n=8 file=4096 (small)
+USS n=32 file=4096 (small)
+USS n=64 file=1048576 (small)
+USS n=8 file=104857600 (large)
+USS n=4 file=1073741824 (large)
+wrote /mnt/c/Users/Lenovo/Desktop/work/UE/密码学报/artifact/raw/2026-12-03/uss.csv

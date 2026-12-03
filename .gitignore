@@ -4,6 +4,8 @@
 /experiments/results/*.tmp
 **/*.aux
 **/*.log
+# Keep the raw experiment logs shipped with the artifact.
+!artifact/raw/**/*.log
 **/*.out
 **/*.toc
 **/*.fls

@@ -1,0 +1,55 @@
+
+running 24 tests
+test hdr::tests::field_matches_known_products ... ok
+test hdr::tests::wide_noise_budget_matches_the_paper ... ok
+test rlwr_ue::tests::tweak_public_roundtrip ... ok
+test ue::tests::aes_roundtrip ... ok
+test ue::tests::nested_roundtrip_two_epochs ... ok
+test ue::tests::shine0_upd ... ok
+test rlwr_ue::tests::one_update_error_is_at_most_one ... ok
+test ue::tests::khprf_roundtrip_upd ... ok
+test rise::tests::rise_enc_dec_upd_hom ... ok
+test fft::tests::g1_fft_matches_scalar_fft ... ok
+test rlwr_ue::tests::ntt_matches_schoolbook ... ok
+test khvc::tests::hiding_and_hom ... ok
+test cf_hvc::tests::cf_roundtrip ... ok
+test rlwr_ue::tests::roundtrip_survives_padding_budget ... ok
+test fft::tests::fk20_matches_naive_quotients ... ok
+test hdr::tests::ntt_roundtrip_and_monomial ... ok
+test khvc::tests::commit_open_verify ... ok
+test uss::tests::fileup_rejects_stale_and_malformed_records_before_mutating_state ... ok
+test uss::tests::fileup_samples_a_fresh_opening_blind_for_every_update ... ok
+test khvc::tests::open_one_hot_matches_open_all ... ok
+test uss::tests::server_can_rotate_two_repositories_with_one_token_without_client_state ... ok
+test hdr::tests::encrypt_decrypt_rotate_with_wide_noise ... ok
+test uss::tests::fileup_masks_the_two_update_candidate_source_comparison ... ok
+test uss::tests::fileup_and_rotation_preserve_current_versions has been running for over 60 seconds
+test uss::tests::fileup_and_rotation_preserve_current_versions ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 117.16s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

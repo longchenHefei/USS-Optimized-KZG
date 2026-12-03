@@ -1,0 +1,27 @@
+Ring-LWR UE  N=1024  q=998244353  p=65536  payload=1024 B/block  noise_bits=8  msg_bits=8  token=4096 B
+single-threaded reference NTT; a_i NTT excluded from Enc/Upd/Dec
+
+rounding error |e|_inf (8-bit padding fails once |e| >= 128)
+  blocks=2   t=1   max |e|=1
+  blocks=2   t=32  max |e|=22
+  blocks=2   t=128 max |e|=75
+  blocks=2   t=255 max |e|=144
+  blocks=64  t=64  max |e|=42
+  blocks=64  t=128 max |e|=78
+
+size=4096 B  blocks=4  setup=0.2 ms  |a_i|=16384 B (4.00× plaintext)
+  enc  median 0.168 ms  p10 0.167  p90 0.185  41.1 ns/B  24.31 MB/s  |ct|=8192 (2.00×)
+  upd  median 0.166 ms  p10 0.166  p90 0.170  40.6 ns/B  24.62 MB/s  |ct|=8192 (2.00×)
+  dec  median 0.167 ms  p10 0.165  p90 0.169  40.7 ns/B  24.59 MB/s  |ct|=8192 (2.00×)
+
+size=65536 B  blocks=64  setup=2.9 ms  |a_i|=262144 B (4.00× plaintext)
+  enc  median 2.831 ms  p10 2.800  p90 2.973  43.2 ns/B  23.15 MB/s  |ct|=131072 (2.00×)
+  upd  median 2.844 ms  p10 2.779  p90 2.874  43.4 ns/B  23.05 MB/s  |ct|=131072 (2.00×)
+  dec  median 2.787 ms  p10 2.742  p90 2.894  42.5 ns/B  23.51 MB/s  |ct|=131072 (2.00×)
+
+size=1048576 B  blocks=1024  setup=45.7 ms  |a_i|=4194304 B (4.00× plaintext)
+  enc  median 45.202 ms  p10 44.634  p90 46.100  43.1 ns/B  23.20 MB/s  |ct|=2097152 (2.00×)
+  upd  median 45.827 ms  p10 44.119  p90 46.410  43.7 ns/B  22.88 MB/s  |ct|=2097152 (2.00×)
+  dec  median 44.053 ms  p10 43.248  p90 44.688  42.0 ns/B  23.80 MB/s  |ct|=2097152 (2.00×)
+
+wrote /mnt/c/Users/Lenovo/Desktop/work/UE/密码学报/artifact/raw/2026-12-03/rlwr_ue.csv

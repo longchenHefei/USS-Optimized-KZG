@@ -37,6 +37,37 @@ fn ms(d: std::time::Duration) -> f64 {
     d.as_secs_f64() * 1000.0
 }
 
+fn note_threads() {
+    let requested = std::env::var("RAYON_NUM_THREADS").unwrap_or_else(|_| "unset".into());
+    let available = std::thread::available_parallelism()
+        .map(|n| n.get().to_string())
+        .unwrap_or_else(|_| "unknown".into());
+    eprintln!(
+        "threads_requested={requested} available_parallelism={available} arkworks_parallel=on"
+    );
+}
+
+fn dump_iters(scheme: &str, size: usize, op: &str, samples: &[f64]) {
+    let Some(path) = std::env::var_os("USS_ITER_CSV") else {
+        return;
+    };
+    let path = std::path::PathBuf::from(path);
+    if let Some(parent) = path.parent() {
+        let _ = std::fs::create_dir_all(parent);
+    }
+    let new_file = !path.exists();
+    let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(&path) else {
+        return;
+    };
+    use std::io::Write;
+    if new_file {
+        let _ = writeln!(f, "scheme,size,op,iteration,elapsed_ms,is_warmup");
+    }
+    for (i, v) in samples.iter().enumerate() {
+        let _ = writeln!(f, "{scheme},{size},{op},{i},{v:.6},0");
+    }
+}
+
 fn record(
     rows: &mut Vec<String>,
     scheme: &str,
@@ -45,6 +76,7 @@ fn record(
     mut samples: Vec<f64>,
     ct_bytes: usize,
 ) {
+    dump_iters(scheme, size, op, &samples);
     samples.sort_by(|a, b| a.partial_cmp(b).unwrap());
     let n = samples.len();
     let med = samples[n / 2];
@@ -61,6 +93,7 @@ fn record(
 }
 
 fn main() {
+    note_threads();
     let quick = std::env::args().any(|a| a == "--quick");
     let mut rows: Vec<String> = vec![
         "scheme,size,op,reps,median_ms,p10_ms,p90_ms,ct_bytes,ns_per_byte,MBps".to_string(),

@@ -1,0 +1,606 @@
+==== start 2026-12-01T16:56:58+08:00 ====
+Linux DESKTOP-1HSSACU 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+20
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       385Mi        30Gi       3.0Mi       501Mi        30Gi
+Swap:          8.0Gi          0B       8.0Gi
+==== lib tests 2026-12-01T16:56:59+08:00 ====
+    Updating `ustc` index
+ Downloading crates ...
+  Downloaded aes v0.8.4 (registry `ustc`)
+  Downloaded crypto-common v0.1.7 (registry `ustc`)
+  Downloaded ctr v0.9.2 (registry `ustc`)
+  Downloaded digest v0.10.7 (registry `ustc`)
+  Downloaded ahash v0.8.12 (registry `ustc`)
+  Downloaded aes-gcm v0.10.3 (registry `ustc`)
+  Downloaded aead v0.5.2 (registry `ustc`)
+  Downloaded generic-array v0.14.7 (registry `ustc`)
+  Downloaded curve25519-dalek-derive v0.1.1 (registry `ustc`)
+  Downloaded getrandom v0.2.17 (registry `ustc`)
+  Downloaded ghash v0.5.1 (registry `ustc`)
+  Downloaded half v2.7.1 (registry `ustc`)
+  Downloaded hashbrown v0.15.5 (registry `ustc`)
+  Downloaded heck v0.5.0 (registry `ustc`)
+  Downloaded enum-ordinalize v4.4.2 (registry `ustc`)
+  Downloaded hex v0.4.3 (registry `ustc`)
+  Downloaded inout v0.1.4 (registry `ustc`)
+  Downloaded is-terminal v0.4.17 (registry `ustc`)
+  Downloaded aho-corasick v1.1.5 (registry `ustc`)
+  Downloaded allocator-api2 v0.2.21 (registry `ustc`)
+  Downloaded anes v0.1.6 (registry `ustc`)
+  Downloaded is_terminal_polyfill v1.70.2 (registry `ustc`)
+  Downloaded anstream v1.0.0 (registry `ustc`)
+  Downloaded itertools v0.10.5 (registry `ustc`)
+  Downloaded anstyle v1.0.14 (registry `ustc`)
+  Downloaded anstyle-parse v1.0.0 (registry `ustc`)
+  Downloaded itertools v0.13.0 (registry `ustc`)
+  Downloaded anstyle-query v1.1.5 (registry `ustc`)
+  Downloaded itoa v1.0.18 (registry `ustc`)
+  Downloaded memchr v2.8.3 (registry `ustc`)
+  Downloaded num-bigint v0.4.8 (registry `ustc`)
+  Downloaded either v1.18.0 (registry `ustc`)
+  Downloaded educe v0.6.0 (registry `ustc`)
+  Downloaded num-integer v0.1.47 (registry `ustc`)
+  Downloaded num-traits v0.2.19 (registry `ustc`)
+  Downloaded once_cell v1.21.4 (registry `ustc`)
+  Downloaded oorandom v11.1.5 (registry `ustc`)
+  Downloaded curve25519-dalek v4.1.3 (registry `ustc`)
+  Downloaded enum-ordinalize-derive v4.4.2 (registry `ustc`)
+  Downloaded opaque-debug v0.3.1 (registry `ustc`)
+  Downloaded paste v1.0.15 (registry `ustc`)
+  Downloaded libc v0.2.189 (registry `ustc`)
+  Downloaded plotters v0.3.7 (registry `ustc`)
+  Downloaded plotters-backend v0.3.7 (registry `ustc`)
+  Downloaded plotters-svg v0.3.7 (registry `ustc`)
+  Downloaded ark-ff-macros v0.5.0 (registry `ustc`)
+  Downloaded ark-ff-asm v0.5.0 (registry `ustc`)
+  Downloaded polyval v0.6.2 (registry `ustc`)
+  Downloaded autocfg v1.5.1 (registry `ustc`)
+  Downloaded block-buffer v0.10.4 (registry `ustc`)
+  Downloaded cast v0.3.0 (registry `ustc`)
+  Downloaded cfg-if v1.0.4 (registry `ustc`)
+  Downloaded ciborium-io v0.2.2 (registry `ustc`)
+  Downloaded ciborium-ll v0.2.2 (registry `ustc`)
+  Downloaded ark-ec v0.5.0 (registry `ustc`)
+  Downloaded cipher v0.4.4 (registry `ustc`)
+  Downloaded ppv-lite86 v0.2.21 (registry `ustc`)
+  Downloaded proc-macro2 v1.0.107 (registry `ustc`)
+  Downloaded quote v1.0.47 (registry `ustc`)
+  Downloaded rand v0.8.8 (registry `ustc`)
+  Downloaded rand_chacha v0.3.1 (registry `ustc`)
+  Downloaded regex-automata v0.4.18 (registry `ustc`)
+  Downloaded semver v1.0.28 (registry `ustc`)
+  Downloaded serde_json v1.0.151 (registry `ustc`)
+  Downloaded zeroize_derive v1.5.0 (registry `ustc`)
+  Downloaded regex v1.13.1 (registry `ustc`)
+  Downloaded ark-serialize v0.5.0 (registry `ustc`)
+  Downloaded serde v1.0.229 (registry `ustc`)
+  Downloaded strsim v0.11.1 (registry `ustc`)
+  Downloaded arrayvec v0.7.8 (registry `ustc`)
+  Downloaded ciborium v0.2.2 (registry `ustc`)
+  Downloaded clap_lex v1.1.0 (registry `ustc`)
+  Downloaded colorchoice v1.0.5 (registry `ustc`)
+  Downloaded cpufeatures v0.2.17 (registry `ustc`)
+  Downloaded criterion-plot v0.5.0 (registry `ustc`)
+  Downloaded crossbeam-deque v0.8.8 (registry `ustc`)
+  Downloaded walkdir v2.5.0 (registry `ustc`)
+  Downloaded ark-ff v0.5.0 (registry `ustc`)
+  Downloaded rand_core v0.6.4 (registry `ustc`)
+  Downloaded ark-poly v0.5.0 (registry `ustc`)
+  Downloaded crossbeam-epoch v0.9.21 (registry `ustc`)
+  Downloaded crossbeam-utils v0.8.23 (registry `ustc`)
+  Downloaded typenum v1.20.1 (registry `ustc`)
+  Downloaded unicode-ident v1.0.24 (registry `ustc`)
+  Downloaded clap v4.6.6 (registry `ustc`)
+  Downloaded criterion v0.5.1 (registry `ustc`)
+  Downloaded rayon v1.12.0 (registry `ustc`)
+  Downloaded same-file v1.0.6 (registry `ustc`)
+  Downloaded subtle v2.6.1 (registry `ustc`)
+  Downloaded utf8parse v0.2.2 (registry `ustc`)
+  Downloaded zmij v1.0.23 (registry `ustc`)
+  Downloaded syn v2.0.119 (registry `ustc`)
+  Downloaded ark-bls12-381 v0.5.0 (registry `ustc`)
+  Downloaded ark-serialize-derive v0.5.0 (registry `ustc`)
+  Downloaded serde_core v1.0.229 (registry `ustc`)
+  Downloaded tinytemplate v1.2.1 (registry `ustc`)
+  Downloaded zeroize v1.9.0 (registry `ustc`)
+  Downloaded ark-std v0.5.0 (registry `ustc`)
+  Downloaded serde_derive v1.0.229 (registry `ustc`)
+  Downloaded version_check v0.9.5 (registry `ustc`)
+  Downloaded rustc_version v0.4.1 (registry `ustc`)
+  Downloaded sha2 v0.10.9 (registry `ustc`)
+  Downloaded rayon-core v1.13.0 (registry `ustc`)
+  Downloaded regex-syntax v0.8.11 (registry `ustc`)
+  Downloaded universal-hash v0.5.1 (registry `ustc`)
+  Downloaded clap_builder v4.6.6 (registry `ustc`)
+  Downloaded zerocopy v0.8.57 (registry `ustc`)
+  Downloaded clap_derive v4.6.4 (registry `ustc`)
+  Downloaded syn v3.0.5 (registry `ustc`)
+  Downloaded zerocopy-derive v0.8.57 (registry `ustc`)
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.47
+   Compiling cfg-if v1.0.4
+   Compiling libc v0.2.189
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling autocfg v1.5.1
+   Compiling zerocopy v0.8.57
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling either v1.18.0
+   Compiling crossbeam-deque v0.8.8
+   Compiling rayon-core v1.13.0
+   Compiling serde_core v1.0.229
+   Compiling cpufeatures v0.2.17
+   Compiling paste v1.0.15
+   Compiling utf8parse v0.2.2
+   Compiling once_cell v1.21.4
+   Compiling arrayvec v0.7.8
+   Compiling subtle v2.6.1
+   Compiling serde v1.0.229
+   Compiling zmij v1.0.23
+   Compiling anstyle-parse v1.0.0
+   Compiling anstyle-query v1.1.5
+   Compiling allocator-api2 v0.2.21
+   Compiling serde_json v1.0.151
+   Compiling colorchoice v1.0.5
+   Compiling itertools v0.13.0
+   Compiling generic-array v0.14.7
+   Compiling ahash v0.8.12
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling semver v1.0.28
+   Compiling num-traits v0.2.19
+   Compiling anstyle v1.0.14
+   Compiling regex-syntax v0.8.11
+   Compiling ciborium-io v0.2.2
+   Compiling itoa v1.0.18
+   Compiling clap_lex v1.1.0
+   Compiling memchr v2.8.3
+   Compiling rustc_version v0.4.1
+   Compiling anstream v1.0.0
+   Compiling opaque-debug v0.3.1
+   Compiling strsim v0.11.1
+   Compiling heck v0.5.0
+   Compiling hashbrown v0.15.5
+   Compiling plotters-backend v0.3.7
+   Compiling itertools v0.10.5
+   Compiling cast v0.3.0
+   Compiling same-file v1.0.6
+   Compiling anes v0.1.6
+   Compiling curve25519-dalek v4.1.3
+   Compiling clap_builder v4.6.6
+   Compiling plotters-svg v0.3.7
+   Compiling walkdir v2.5.0
+   Compiling oorandom v11.1.5
+   Compiling hex v0.4.3
+   Compiling syn v2.0.119
+   Compiling syn v3.0.5
+   Compiling block-buffer v0.10.4
+   Compiling inout v0.1.4
+   Compiling num-integer v0.1.47
+   Compiling plotters v0.3.7
+   Compiling num-bigint v0.4.8
+   Compiling getrandom v0.2.17
+   Compiling is-terminal v0.4.17
+   Compiling rand_core v0.6.4
+   Compiling rayon v1.12.0
+   Compiling crypto-common v0.1.7
+   Compiling regex-automata v0.4.18
+   Compiling digest v0.10.7
+   Compiling universal-hash v0.5.1
+   Compiling cipher v0.4.4
+   Compiling aead v0.5.2
+   Compiling polyval v0.6.2
+   Compiling sha2 v0.10.9
+   Compiling criterion-plot v0.5.0
+   Compiling ghash v0.5.1
+   Compiling ctr v0.9.2
+   Compiling aes v0.8.4
+   Compiling aes-gcm v0.10.3
+   Compiling enum-ordinalize-derive v4.4.2
+   Compiling serde_derive v1.0.229
+   Compiling clap_derive v4.6.4
+   Compiling regex v1.13.1
+   Compiling enum-ordinalize v4.4.2
+   Compiling zerocopy-derive v0.8.57
+   Compiling zeroize_derive v1.5.0
+   Compiling ark-serialize-derive v0.5.0
+   Compiling ark-ff-asm v0.5.0
+   Compiling ark-ff-macros v0.5.0
+   Compiling educe v0.6.0
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling clap v4.6.6
+   Compiling zeroize v1.9.0
+   Compiling tinytemplate v1.2.1
+   Compiling ppv-lite86 v0.2.21
+   Compiling half v2.7.1
+   Compiling ciborium-ll v0.2.2
+   Compiling rand_chacha v0.3.1
+   Compiling ciborium v0.2.2
+   Compiling rand v0.8.8
+   Compiling criterion v0.5.1
+   Compiling ark-std v0.5.0
+   Compiling ark-serialize v0.5.0
+   Compiling ark-ff v0.5.0
+   Compiling ark-poly v0.5.0
+   Compiling ark-ec v0.5.0
+   Compiling ark-bls12-381 v0.5.0
+   Compiling uss-khvc v0.1.0 (/home/xyy/USS-Optimized-KZG-main/impl)
+warning: unused import: `ark_ec::PrimeGroup`
+ --> impl/src/fft.rs:4:5
+  |
+4 | use ark_ec::PrimeGroup;
+  |     ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Polynomial`
+ --> impl/src/fft.rs:6:53
+  |
+6 | use ark_poly::{DenseUVPolynomial, EvaluationDomain, Polynomial, Radix2EvaluationDomain};
+  |                                                     ^^^^^^^^^^
+
+warning: unused import: `ark_poly::univariate::DensePolynomial`
+ --> impl/src/fft.rs:7:5
+  |
+7 | use ark_poly::univariate::DensePolynomial;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `Polynomial`
+ --> impl/src/khvc.rs:9:34
+  |
+9 | use ark_poly::{EvaluationDomain, Polynomial};
+  |                                  ^^^^^^^^^^
+
+warning: `uss-khvc` (lib test) generated 4 warnings (run `cargo fix --lib -p uss-khvc --tests` to apply 4 suggestions)
+    Finished `release` profile [optimized] target(s) in 31.14s
+     Running unittests src/lib.rs (target/release/build/uss-khvc/ed1107f3dd4f86ed/out/uss_khvc-ed1107f3dd4f86ed)
+
+running 24 tests
+test cf_hvc::tests::cf_roundtrip ... ok
+test fft::tests::fk20_matches_naive_quotients ... ok
+test fft::tests::g1_fft_matches_scalar_fft ... ok
+test hdr::tests::encrypt_decrypt_rotate_with_wide_noise ... ok
+test hdr::tests::field_matches_known_products ... ok
+test hdr::tests::ntt_roundtrip_and_monomial ... ok
+test hdr::tests::wide_noise_budget_matches_the_paper ... ok
+test khvc::tests::commit_open_verify ... ok
+test khvc::tests::hiding_and_hom ... ok
+test khvc::tests::open_one_hot_matches_open_all ... ok
+test rise::tests::rise_enc_dec_upd_hom ... ok
+test rlwr_ue::tests::ntt_matches_schoolbook ... ok
+test rlwr_ue::tests::one_update_error_is_at_most_one ... ok
+test rlwr_ue::tests::roundtrip_survives_padding_budget ... ok
+test rlwr_ue::tests::tweak_public_roundtrip ... ok
+test ue::tests::aes_roundtrip ... ok
+test ue::tests::khprf_roundtrip_upd ... ok
+test ue::tests::nested_roundtrip_two_epochs ... ok
+test ue::tests::shine0_upd ... ok
+test uss::tests::fileup_and_rotation_preserve_current_versions ... ok
+test uss::tests::fileup_masks_the_two_update_candidate_source_comparison ... ok
+test uss::tests::fileup_rejects_stale_and_malformed_records_before_mutating_state ... ok
+test uss::tests::fileup_samples_a_fresh_opening_blind_for_every_update ... ok
+test uss::tests::server_can_rotate_two_repositories_with_one_token_without_client_state ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 212.19s
+
+==== hvc 2026-12-01T17:01:02+08:00 ====
+   Compiling libc v0.2.189
+   Compiling zerocopy v0.8.57
+   Compiling once_cell v1.21.4
+   Compiling num-traits v0.2.19
+   Compiling num-integer v0.1.47
+   Compiling num-bigint v0.4.8
+   Compiling getrandom v0.2.17
+   Compiling rand_core v0.6.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling universal-hash v0.5.1
+   Compiling cipher v0.4.4
+   Compiling aead v0.5.2
+   Compiling polyval v0.6.2
+   Compiling sha2 v0.10.9
+   Compiling curve25519-dalek v4.1.3
+   Compiling ghash v0.5.1
+   Compiling ctr v0.9.2
+   Compiling aes v0.8.4
+   Compiling aes-gcm v0.10.3
+   Compiling ppv-lite86 v0.2.21
+   Compiling ahash v0.8.12
+   Compiling rand_chacha v0.3.1
+   Compiling rand v0.8.8
+   Compiling ark-std v0.5.0
+   Compiling ark-serialize v0.5.0
+   Compiling ark-ff v0.5.0
+   Compiling ark-poly v0.5.0
+   Compiling ark-ec v0.5.0
+   Compiling ark-bls12-381 v0.5.0
+   Compiling uss-khvc v0.1.0 (/home/xyy/USS-Optimized-KZG-main/impl)
+warning: unused import: `ark_ec::PrimeGroup`
+ --> impl/src/fft.rs:4:5
+  |
+4 | use ark_ec::PrimeGroup;
+  |     ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `DenseUVPolynomial` and `Polynomial`
+ --> impl/src/fft.rs:6:16
+  |
+6 | use ark_poly::{DenseUVPolynomial, EvaluationDomain, Polynomial, Radix2EvaluationDomain};
+  |                ^^^^^^^^^^^^^^^^^                    ^^^^^^^^^^
+
+warning: unused import: `ark_poly::univariate::DensePolynomial`
+ --> impl/src/fft.rs:7:5
+  |
+7 | use ark_poly::univariate::DensePolynomial;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `Polynomial`
+ --> impl/src/khvc.rs:9:34
+  |
+9 | use ark_poly::{EvaluationDomain, Polynomial};
+  |                                  ^^^^^^^^^^
+
+warning: unused import: `curve25519_dalek::constants::RISTRETTO_BASEPOINT_POINT`
+  --> impl/src/ue.rs:13:5
+   |
+13 | use curve25519_dalek::constants::RISTRETTO_BASEPOINT_POINT;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `uss-khvc` (lib) generated 5 warnings (run `cargo fix --lib -p uss-khvc` to apply 5 suggestions)
+    Finished `release` profile [optimized] target(s) in 12.49s
+     Running `target/release/bench --suite hvc --out experiments/results/wsl/hvc.csv`
+HVC n=64
+HVC n=256
+HVC n=1024
+HVC n=4096
+HVC n=16384
+wrote experiments/results/wsl/hvc.csv
+==== fairbench 2026-12-01T17:09:50+08:00 ====
+warning: unused import: `ark_ec::PrimeGroup`
+ --> impl/src/fft.rs:4:5
+  |
+4 | use ark_ec::PrimeGroup;
+  |     ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `DenseUVPolynomial` and `Polynomial`
+ --> impl/src/fft.rs:6:16
+  |
+6 | use ark_poly::{DenseUVPolynomial, EvaluationDomain, Polynomial, Radix2EvaluationDomain};
+  |                ^^^^^^^^^^^^^^^^^                    ^^^^^^^^^^
+
+warning: unused import: `ark_poly::univariate::DensePolynomial`
+ --> impl/src/fft.rs:7:5
+  |
+7 | use ark_poly::univariate::DensePolynomial;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `Polynomial`
+ --> impl/src/khvc.rs:9:34
+  |
+9 | use ark_poly::{EvaluationDomain, Polynomial};
+  |                                  ^^^^^^^^^^
+
+warning: unused import: `curve25519_dalek::constants::RISTRETTO_BASEPOINT_POINT`
+  --> impl/src/ue.rs:13:5
+   |
+13 | use curve25519_dalek::constants::RISTRETTO_BASEPOINT_POINT;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `uss-khvc` (lib) generated 5 warnings (run `cargo fix --lib -p uss-khvc` to apply 5 suggestions)
+   Compiling uss-khvc v0.1.0 (/home/xyy/USS-Optimized-KZG-main/impl)
+warning: value assigned to `ctb` is never read
+   --> impl/src/bin/fairbench.rs:260:13
+    |
+260 |             ctb = ct.body.len() + 12 + 32;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+...
+267 |             ctb = ct2.body.len() + 12 + 32;
+    |             ------------------------------ `ctb` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: `uss-khvc` (bin "fairbench") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 2.46s
+     Running `target/release/fairbench`
+RISE size=4096 blocks=86 reps=15
+RISE size=65536 blocks=1366 reps=5
+RISE size=1048576 blocks=21846 reps=3
+SHINE0 size=4096 blocks=128 reps=15
+SHINE0 size=65536 blocks=2048 reps=5
+SHINE0 size=1048576 blocks=32768 reps=3
+AES/Nested/KHPRF size=4096 reps=21
+AES/Nested/KHPRF size=65536 reps=21
+AES/Nested/KHPRF size=1048576 reps=7
+==== rlwr 2026-12-01T17:11:13+08:00 ====
+warning: unused import: `ark_ec::PrimeGroup`
+ --> impl/src/fft.rs:4:5
+  |
+4 | use ark_ec::PrimeGroup;
+  |     ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `DenseUVPolynomial` and `Polynomial`
+ --> impl/src/fft.rs:6:16
+  |
+6 | use ark_poly::{DenseUVPolynomial, EvaluationDomain, Polynomial, Radix2EvaluationDomain};
+  |                ^^^^^^^^^^^^^^^^^                    ^^^^^^^^^^
+
+warning: unused import: `ark_poly::univariate::DensePolynomial`
+ --> impl/src/fft.rs:7:5
+  |
+7 | use ark_poly::univariate::DensePolynomial;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `Polynomial`
+ --> impl/src/khvc.rs:9:34
+  |
+9 | use ark_poly::{EvaluationDomain, Polynomial};
+  |                                  ^^^^^^^^^^
+
+warning: unused import: `curve25519_dalek::constants::RISTRETTO_BASEPOINT_POINT`
+  --> impl/src/ue.rs:13:5
+   |
+13 | use curve25519_dalek::constants::RISTRETTO_BASEPOINT_POINT;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `uss-khvc` (lib) generated 5 warnings (run `cargo fix --lib -p uss-khvc` to apply 5 suggestions)
+   Compiling uss-khvc v0.1.0 (/home/xyy/USS-Optimized-KZG-main/impl)
+    Finished `release` profile [optimized] target(s) in 1.97s
+     Running `target/release/rlwrbench`
+Ring-LWR UE  N=1024  q=998244353  p=65536  payload=1024 B/block  noise_bits=8  msg_bits=8  token=4096 B
+single-threaded reference NTT; a_i NTT excluded from Enc/Upd/Dec
+
+rounding error |e|_inf (8-bit padding fails once |e| >= 128)
+  blocks=2   t=1   max |e|=1
+  blocks=2   t=32  max |e|=22
+  blocks=2   t=128 max |e|=75
+  blocks=2   t=255 max |e|=144
+  blocks=64  t=64  max |e|=42
+  blocks=64  t=128 max |e|=78
+
+size=4096 B  blocks=4  setup=0.2 ms  |a_i|=16384 B (4.00× plaintext)
+  enc  median 0.168 ms  p10 0.167  p90 0.171  41.0 ns/B  24.42 MB/s  |ct|=8192 (2.00×)
+  upd  median 0.166 ms  p10 0.166  p90 0.181  40.6 ns/B  24.60 MB/s  |ct|=8192 (2.00×)
+  dec  median 0.167 ms  p10 0.166  p90 0.174  40.7 ns/B  24.58 MB/s  |ct|=8192 (2.00×)
+
+size=65536 B  blocks=64  setup=2.7 ms  |a_i|=262144 B (4.00× plaintext)
+  enc  median 2.741 ms  p10 2.719  p90 2.756  41.8 ns/B  23.91 MB/s  |ct|=131072 (2.00×)
+  upd  median 2.782 ms  p10 2.737  p90 2.932  42.5 ns/B  23.56 MB/s  |ct|=131072 (2.00×)
+  dec  median 2.704 ms  p10 2.698  p90 2.827  41.3 ns/B  24.24 MB/s  |ct|=131072 (2.00×)
+
+size=1048576 B  blocks=1024  setup=43.8 ms  |a_i|=4194304 B (4.00× plaintext)
+  enc  median 44.869 ms  p10 44.652  p90 45.795  42.8 ns/B  23.37 MB/s  |ct|=2097152 (2.00×)
+  upd  median 44.268 ms  p10 43.485  p90 45.216  42.2 ns/B  23.69 MB/s  |ct|=2097152 (2.00×)
+  dec  median 43.719 ms  p10 43.092  p90 44.202  41.7 ns/B  23.98 MB/s  |ct|=2097152 (2.00×)
+
+wrote /home/xyy/USS-Optimized-KZG-main/impl/../experiments/results/rlwr_ue.csv
+==== uss smoke 2026-12-01T17:11:17+08:00 ====
+warning: unused import: `ark_ec::PrimeGroup`
+ --> impl/src/fft.rs:4:5
+  |
+4 | use ark_ec::PrimeGroup;
+  |     ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `DenseUVPolynomial` and `Polynomial`
+ --> impl/src/fft.rs:6:16
+  |
+6 | use ark_poly::{DenseUVPolynomial, EvaluationDomain, Polynomial, Radix2EvaluationDomain};
+  |                ^^^^^^^^^^^^^^^^^                    ^^^^^^^^^^
+
+warning: unused import: `ark_poly::univariate::DensePolynomial`
+ --> impl/src/fft.rs:7:5
+  |
+7 | use ark_poly::univariate::DensePolynomial;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `Polynomial`
+ --> impl/src/khvc.rs:9:34
+  |
+9 | use ark_poly::{EvaluationDomain, Polynomial};
+  |                                  ^^^^^^^^^^
+
+warning: unused import: `curve25519_dalek::constants::RISTRETTO_BASEPOINT_POINT`
+  --> impl/src/ue.rs:13:5
+   |
+13 | use curve25519_dalek::constants::RISTRETTO_BASEPOINT_POINT;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `uss-khvc` (lib) generated 5 warnings (run `cargo fix --lib -p uss-khvc` to apply 5 suggestions)
+    Finished `release` profile [optimized] target(s) in 0.03s
+     Running `target/release/bench --suite uss --smoke --out experiments/results/wsl/uss_smoke.csv`
+USS n=8 file=4096 (small)
+USS n=32 file=4096 (small)
+wrote experiments/results/wsl/uss_smoke.csv
+==== ue suite 2026-12-01T17:12:35+08:00 ====
+warning: unused import: `ark_ec::PrimeGroup`
+ --> impl/src/fft.rs:4:5
+  |
+4 | use ark_ec::PrimeGroup;
+  |     ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `DenseUVPolynomial` and `Polynomial`
+ --> impl/src/fft.rs:6:16
+  |
+6 | use ark_poly::{DenseUVPolynomial, EvaluationDomain, Polynomial, Radix2EvaluationDomain};
+  |                ^^^^^^^^^^^^^^^^^                    ^^^^^^^^^^
+
+warning: unused import: `ark_poly::univariate::DensePolynomial`
+ --> impl/src/fft.rs:7:5
+  |
+7 | use ark_poly::univariate::DensePolynomial;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `Polynomial`
+ --> impl/src/khvc.rs:9:34
+  |
+9 | use ark_poly::{EvaluationDomain, Polynomial};
+  |                                  ^^^^^^^^^^
+
+warning: unused import: `curve25519_dalek::constants::RISTRETTO_BASEPOINT_POINT`
+  --> impl/src/ue.rs:13:5
+   |
+13 | use curve25519_dalek::constants::RISTRETTO_BASEPOINT_POINT;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `uss-khvc` (lib) generated 5 warnings (run `cargo fix --lib -p uss-khvc` to apply 5 suggestions)
+    Finished `release` profile [optimized] target(s) in 0.03s
+     Running `target/release/bench --suite ue --out experiments/results/wsl/ue.csv`
+UE size=4096
+UE size=1048576
+UE size=104857600
+wrote experiments/results/wsl/ue.csv
+==== uss full 2026-12-01T17:12:40+08:00 ====
+warning: unused import: `ark_ec::PrimeGroup`
+ --> impl/src/fft.rs:4:5
+  |
+4 | use ark_ec::PrimeGroup;
+  |     ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `DenseUVPolynomial` and `Polynomial`
+ --> impl/src/fft.rs:6:16
+  |
+6 | use ark_poly::{DenseUVPolynomial, EvaluationDomain, Polynomial, Radix2EvaluationDomain};
+  |                ^^^^^^^^^^^^^^^^^                    ^^^^^^^^^^
+
+warning: unused import: `ark_poly::univariate::DensePolynomial`
+ --> impl/src/fft.rs:7:5
+  |
+7 | use ark_poly::univariate::DensePolynomial;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `Polynomial`
+ --> impl/src/khvc.rs:9:34
+  |
+9 | use ark_poly::{EvaluationDomain, Polynomial};
+  |                                  ^^^^^^^^^^
+
+warning: unused import: `curve25519_dalek::constants::RISTRETTO_BASEPOINT_POINT`
+  --> impl/src/ue.rs:13:5
+   |
+13 | use curve25519_dalek::constants::RISTRETTO_BASEPOINT_POINT;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `uss-khvc` (lib) generated 5 warnings (run `cargo fix --lib -p uss-khvc` to apply 5 suggestions)
+    Finished `release` profile [optimized] target(s) in 0.03s
+     Running `target/release/bench --suite uss --out experiments/results/wsl/uss.csv`
+USS n=8 file=4096 (small)
+USS n=32 file=4096 (small)
+USS n=64 file=1048576 (small)
+USS n=8 file=104857600 (large)
+USS n=4 file=1073741824 (large)
+wrote experiments/results/wsl/uss.csv
+ALL_DONE 2026-12-01T17:28:59+08:00

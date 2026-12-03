@@ -34,7 +34,18 @@ fn ms(d: std::time::Duration) -> f64 {
     d.as_secs_f64() * 1000.0
 }
 
+fn note_threads() {
+    let requested = std::env::var("RAYON_NUM_THREADS").unwrap_or_else(|_| "unset".into());
+    let available = std::thread::available_parallelism()
+        .map(|n| n.get().to_string())
+        .unwrap_or_else(|_| "unknown".into());
+    eprintln!(
+        "threads_requested={requested} available_parallelism={available} arkworks_parallel=on"
+    );
+}
+
 fn main() {
+    note_threads();
     let args = Args::parse();
     let mut rows: Vec<String> = vec![
         "suite,scheme,n,k_or_size,op,ms,bytes,notes".to_string(),

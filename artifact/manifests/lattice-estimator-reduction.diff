@@ -1,0 +1,20 @@
+diff --git a/estimator/reduction.py b/estimator/reduction.py
+index dffd80a..8473b5b 100644
+--- a/estimator/reduction.py
++++ b/estimator/reduction.py
+@@ -637,9 +637,14 @@ class ADPS16(ReductionCost):
+ 
+         """
+ 
++        # c = {
++        #     "classical": 0.2920,
++        #     "quantum": 0.2650,  # paper writes 0.262 but this isn't right, see above
++        #     "paranoid": 0.2075,
++        # }
+         c = {
+             "classical": 0.2920,
+-            "quantum": 0.2650,  # paper writes 0.262 but this isn't right, see above
++            "quantum": 0.2570,  # zzd: updated.
+             "paranoid": 0.2075,
+         }
+ 

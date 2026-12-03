@@ -1,0 +1,13 @@
+stage	command	log	exit
+environment	uname; lscpu; free; nproc; rustc --version --verbose; cargo --version --verbose; sage --version; dpkg -l libntl44	manifests/environment.txt	0
+pin-source	git commit of the tree that produced the 2026-12-01 binaries	commit 7e19d5dab7c937b9de0089cb107f74b385fe5926	0
+locked-build	RAYON_NUM_THREADS=20 cargo build --release --locked -p uss-khvc	raw/2026-12-03/driver.log	0
+cargo-test	cargo test --release --locked -p uss-khvc -- --test-threads=20	raw/2026-12-03/cargo-test.stdout	0
+fairbench	target/release/fairbench with USS_ITER_CSV	raw/2026-12-03/fairbench.stdout	0
+rlwrbench	target/release/rlwrbench with USS_ITER_CSV and USS_SUMMARY_CSV	raw/2026-12-03/rlwrbench.stdout	0
+hvc	target/release/bench --suite hvc	raw/2026-12-03/hvc.csv	0
+uss	target/release/bench --suite uss	raw/2026-12-03/uss.csv	0
+header-arithmetic	OMP_NUM_THREADS=1 sage artifact/scripts/hdr_time.sage	raw/2026-12-03/hdr_time.log	0
+lattice	OMP_NUM_THREADS=1 ESTIMATOR_ROOT=/home/xyy/lattice-estimator sage artifact/scripts/uss_estimate.sage	raw/2026-12-03/lattice-estimate.log	0
+not-run	bench --suite ue	not repeated; 2026-12-01 ue.csv is a different single-run suite	not_run
+not-run	128th-rotation Rev-all plus re-Store	not requested	not_run

@@ -1,0 +1,11 @@
+rust_commit a8851bc38818d12ce1f0c0d3b3149315f4811d4c
+rust_branch master
+cargo_lock_sha256 556ff9364560d30f1054f28cd66c2c3d0bbaee91e6dd44d01c70ae2e9ec1d95f
+date 2026-12-03
+RAYON_NUM_THREADS 20
+threads {'cargo-test': '6', 'fairbench': '1', 'hvc': '21', 'rlwrbench': '1', 'uss': '21'}
+estimator_commit 352ddaf4a288a0543f5d9eb588d2f89c7acec463
+estimator_local_change ADPS16 quantum constant 0.2650 -> 0.2570
+cpu_frequency not captured; cpufreq unavailable in this WSL
+power_state not captured
+cpu_affinity not bound; taskset and numactl were not used

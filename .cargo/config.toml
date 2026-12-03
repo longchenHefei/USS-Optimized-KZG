@@ -1,0 +1,4 @@
+# This machine's MinGW 8 import libraries bind WaitOnAddress to kernel32.dll,
+# which no longer exports it. Rust's bundled MinGW libraries do.
+[target.x86_64-pc-windows-gnu]
+rustflags = ["-C", "link-self-contained=yes"]

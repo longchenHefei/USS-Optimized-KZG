@@ -1,0 +1,9 @@
+backend Polynomial_dense_mod_p
+sage SageMath version 9.5, Release Date: 2022-01-30
+pregen 11.126
+one_mul 0.0391 deg 16383
+run 0 4.2965
+run 1 4.3920
+run 2 4.3340
+median 4.3340
+runs 4.2965 4.3920 4.3340

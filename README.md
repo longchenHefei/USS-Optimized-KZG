@@ -21,10 +21,28 @@ the full adaptive payload reduction remains open.
 Repository: <https://github.com/longchenHefei/USS-Optimized-KZG>
 
 ```
-uss-khvc/
+USS-Optimized-KZG/
+  Cargo.toml      Workspace manifest
+  Cargo.lock      Locked Rust dependencies
   impl/           Rust crate (KHVC, CF-HVC, RISE, UE baselines, Ring-LWR DEM, USS)
+  artifact/       Paper measurements, raw logs, manifests, and derivation scripts
   paper/          English article (main.tex / main.pdf)
-  experiments/    bench CSVs and machine notes
+  experiments/    Historical bench CSVs and machine notes
+```
+
+## Experimental artifact
+
+The measurements reported in the paper are packaged in `artifact/`. The package
+contains the raw per-iteration or single-run records, environment and thread
+observations, Sage/NTL outputs, checksums, and the script used to rebuild the
+cell-to-source mapping. See `artifact/README.md` for measurement scope and
+limitations. Historical CSVs under `experiments/results/` are not substitutes
+for this artifact.
+
+From the repository root, rebuild the derived mapping with:
+
+```bash
+python3 artifact/scripts/derive_tables.py
 ```
 
 ## Build and test
@@ -42,8 +60,7 @@ For measurements of the shared-polynomial format:
 cargo run --release --bin bench -- --suite uss --smoke --out experiments/results/uss_shared_smoke.csv
 ```
 
-The 4 KiB smoke results are in `experiments/results/uss_shared_smoke.csv`.
-The encoded size is 282,704 bytes for the reusable epoch token plus a 32-byte
-opening shift per repository. Earlier USS CSVs used different record formats
-and are historical measurements. The revised format has not been measured at
-gigabyte scale.
+Earlier USS CSVs used different record formats and are retained only as
+historical measurements. For the current paper's wide-noise results, exact
+commit, raw records, and measurement scope, use `artifact/` rather than these
+historical smoke files.

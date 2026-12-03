@@ -1,0 +1,25 @@
+suite,scheme,n,k_or_size,op,ms,bytes,notes
+profile,KHVC,1024,1,one_hot_total,291.2857,49152,same-run opening refresh
+profile,KHVC,1024,1,one_hot_msm,10.7831,0,target-slot interpolation and MSM
+profile,KHVC,1024,1,one_hot_scalar,280.4922,0,closed-form G1 updates of the other openings
+profile,KHVC-USS,1024,4096,fileup_verify,56.0116,1058944,one 4KiB slot in an n=1024 repository
+profile,KHVC-USS,1024,4096,fileup_stage,105.4568,1058944,one 4KiB slot in an n=1024 repository
+profile,KHVC-USS,1024,4096,fileup_commit,9.0857,1058944,one 4KiB slot in an n=1024 repository
+profile,KHVC-USS,1024,4096,fileup_msm,8.5580,1058944,one 4KiB slot in an n=1024 repository
+profile,KHVC-USS,1024,4096,fileup_scalar,288.3046,1058944,one 4KiB slot in an n=1024 repository
+profile,KHVC-USS,1024,4096,fileup_rise,184.8993,1058944,one 4KiB slot in an n=1024 repository
+profile,KHVC-USS,8,4096,refresh_rev_all,443.6206,8471360,local CPU; no network
+profile,KHVC-USS,8,4096,refresh_store,880.2612,8471360,local CPU; no network
+profile,KHVC-USS,8,4096,refresh_verify,437.7506,8471360,local CPU; no network
+profile,KHVC-USS,32,4096,refresh_rev_all,1749.2966,33885440,local CPU; no network
+profile,KHVC-USS,32,4096,refresh_store,3460.5111,33885440,local CPU; no network
+profile,KHVC-USS,32,4096,refresh_verify,1724.4764,33885440,local CPU; no network
+profile,KHVC-USS,64,1048576,refresh_rev_all,6387.8692,201464320,local CPU; no network
+profile,KHVC-USS,64,1048576,refresh_store,9877.4579,201464320,local CPU; no network
+profile,KHVC-USS,64,1048576,refresh_verify,6360.0115,201464320,local CPU; no network
+profile,KHVC-USS,8,104857600,refresh_rev_all,36571.3929,1686127424,local CPU; no network
+profile,KHVC-USS,8,104857600,refresh_store,37440.9469,1686127424,local CPU; no network
+profile,KHVC-USS,8,104857600,refresh_verify,37146.9955,1686127424,local CPU; no network
+profile,KHVC-USS,4,1073741824,refresh_rev_all,186742.8868,8594137504,local CPU; no network
+profile,KHVC-USS,4,1073741824,refresh_store,192599.0685,8594137504,local CPU; no network
+profile,KHVC-USS,4,1073741824,refresh_verify,190161.4615,8594137504,local CPU; no network

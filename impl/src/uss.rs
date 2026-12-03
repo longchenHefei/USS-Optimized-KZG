@@ -233,6 +233,16 @@ pub fn retrieve(
 /// Each update blinds its opening delta independently. The server receives that
 /// scalar with the update message; it must be hidden when the transcript is withheld.
 /// Returns the client-to-server byte count, or None without mutating either state.
+#[derive(Clone, Copy, Debug)]
+pub struct FileUpParts {
+    pub verify: std::time::Duration,
+    pub stage: std::time::Duration,
+    pub commit: std::time::Duration,
+    pub msm: std::time::Duration,
+    pub scalar: std::time::Duration,
+    pub rise: std::time::Duration,
+}
+
 pub fn file_up<R: RngCore>(
     pp: &UssPp,
     sk: &UssSk,
@@ -242,25 +252,45 @@ pub fn file_up<R: RngCore>(
     new_file: &[u8],
     rng: &mut R,
 ) -> Option<usize> {
+    file_up_parts(pp, sk, client, repo, i, new_file, rng).map(|(bytes, _)| bytes)
+}
+
+pub fn file_up_parts<R: RngCore>(
+    pp: &UssPp,
+    sk: &UssSk,
+    client: &mut ClientState,
+    repo: &mut Repository,
+    i: usize,
+    new_file: &[u8],
+    rng: &mut R,
+) -> Option<(usize, FileUpParts)> {
     if repo.files.len() != pp.khvc.n {
         return None;
     }
+    let t = std::time::Instant::now();
     let (_, old_digest) = verified_file(pp, sk, client, repo, i)?;
+    let verify = t.elapsed();
+    let t = std::time::Instant::now();
     let staged = stage_file(pp, sk, new_file, rng);
+    let stage = t.elapsed();
     let delta = staged.digest - old_digest;
     let opening_blind = Fr::rand(rng);
     let new_blind = Fr::rand(rng);
     let mut delta_vec = vec![Fr::from(0u64); pp.khvc.n];
     delta_vec[i] = delta;
+    let t = std::time::Instant::now();
     let new_stub = Khvc::com_hom(
         client.stub,
         pp.khvc
             .commit(&delta_vec, opening_blind + new_blind - client.blind),
     );
-    let openings = pp.khvc.open_one_hot(i, delta, opening_blind);
+    let commit = t.elapsed();
+    let (openings, msm, scalar) = pp.khvc.open_one_hot_parts(i, delta, opening_blind);
+    let t = std::time::Instant::now();
     for (record, opening) in repo.files.iter_mut().zip(openings) {
         record.proof_ct = rise_hom(record.proof_ct, rise_enc(sk.rise_pk, opening.0, rng));
     }
+    let rise = t.elapsed();
 
     let record = &mut repo.files[i];
     record.body = staged.body;
@@ -270,7 +300,51 @@ pub fn file_up<R: RngCore>(
     client.blind = new_blind;
 
     // Slot (u64), delta digest and opening blind (Fr), RISE public key, and payload.
-    Some(8 + 32 + 32 + 48 + payload_bytes(record))
+    Some((
+        8 + 32 + 32 + 48 + payload_bytes(record),
+        FileUpParts {
+            verify,
+            stage,
+            commit,
+            msm,
+            scalar,
+            rise,
+        },
+    ))
+}
+
+/// Rev every slot, store those plaintexts again, then read the new repository back.
+/// The three durations come from this one call and do not include a network transfer.
+pub fn refresh_version<R: RngCore>(
+    pp: &UssPp,
+    sk: &UssSk,
+    client: &ClientState,
+    repo: &Repository,
+    rng: &mut R,
+) -> (
+    ClientState,
+    Repository,
+    std::time::Duration,
+    std::time::Duration,
+    std::time::Duration,
+) {
+    let n = repo.files.len();
+    let t = std::time::Instant::now();
+    let mut files = Vec::with_capacity(n);
+    for i in 0..n {
+        files.push(retrieve(pp, sk, client, repo, i).expect("refresh rev"));
+    }
+    let rev_all = t.elapsed();
+    let t = std::time::Instant::now();
+    let (new_client, new_repo) = store(pp, sk, &files, rng);
+    let stored = t.elapsed();
+    let t = std::time::Instant::now();
+    for (i, file) in files.iter().enumerate() {
+        let got = retrieve(pp, sk, &new_client, &new_repo, i).expect("refresh verify");
+        assert_eq!(&got, file);
+    }
+    let verify = t.elapsed();
+    (new_client, new_repo, rev_all, stored, verify)
 }
 
 pub fn key_up_token<R: RngCore>(old: &UssSk, new: &UssSk, rng: &mut R) -> KeyUpToken {

@@ -39,7 +39,7 @@ Parameters with `n < 1024` use the naive all-open procedure, and parameters with
 - `lattice-estimate.log` reports estimated costs of lattice attacks. These costs are not advantage bounds for the theorems. Coded-BKW and the MITM hybrid attack were rejected and produced no result.
 - The CF-HVC CRS size of 12.9 GB stated for `n = 16384` is the measured `n = 1024` CRS scaled by `16^2`. That larger CRS was not generated.
 - `bench --suite ue` was not repeated. `raw/2026-12-01/ue.csv` is a separate single run and is not used to fill the UE table in the paper.
-- The Rev-all operation followed by a fresh Store, evaluated immediately before the 128th update, was not executed.
+- `profile.csv` is a later profiled run of `bench --suite profile` with `RAYON_NUM_THREADS=20`. One one-hot opening at n=1024 is split into the target-slot interpolation and MSM and the closed-form updates of the other openings. One USS FileUp of a 4 KiB file in a 1024-file repository is split into old-record verification, body staging, the stub commitment, that MSM, the closed-form openings, and RISE re-encryption of all openings. Rev-all, re-Store, and a full verification are timed inside one local call for each repository size used in the USS table. The call does not include a network transfer, and its totals are not sums of the earlier single-run Store and Rev cells. The 299 ms opening cell remains the earlier unprofiled run; the profiled opening total is recorded separately.
 
 `cargo test --release --locked` reports 24 library tests passed and 0 failed, in 117.16 seconds. These functional tests are not a security argument.
 

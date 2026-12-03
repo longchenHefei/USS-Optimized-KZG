@@ -13,7 +13,10 @@ use uss_khvc::ue::{
     nested_dec, nested_enc, nested_keygen, nested_upd, random_message, shine_dec, shine_enc,
     shine_keygen, shine_next, shine_upd,
 };
-use uss_khvc::uss::{file_up, key_up, keygen, pargen, repo_bytes, retrieve, seal, stage_file, store};
+use uss_khvc::uss::{
+    file_up, file_up_parts, key_up, keygen, pargen, refresh_version, repo_bytes, retrieve, seal,
+    stage_file, store,
+};
 use ark_bls12_381::{Fr, G1Projective};
 use ark_ec::PrimeGroup;
 use ark_ff::UniformRand;
@@ -54,6 +57,7 @@ fn main() {
         "hvc" => bench_hvc(&mut rows, args.smoke),
         "ue" => bench_ue(&mut rows, args.smoke),
         "uss" => bench_uss(&mut rows, args.smoke),
+        "profile" => bench_profile(&mut rows, args.smoke),
         "uss1g" => run_uss_lowmem(&mut rows, 4, 1024 * 1024 * 1024),
         "ussmid" => {
             run_uss(&mut rows, 64, 1024 * 1024, "small");
@@ -346,6 +350,105 @@ fn bench_ue(rows: &mut Vec<String>, smoke: bool) {
                 ));
                 let _ = khprf_dec(sk2, &ct2);
             }
+        }
+    }
+}
+
+fn emit_profile(rows: &mut Vec<String>, line: String) {
+    eprintln!("{line}");
+    if let Ok(path) = std::env::var("PROFILE_CHECKPOINT") {
+        let mut file = std::fs::OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(path)
+            .unwrap();
+        use std::io::Write;
+        writeln!(file, "{line}").unwrap();
+    }
+    rows.push(line);
+}
+
+fn bench_profile(rows: &mut Vec<String>, smoke: bool) {
+    use rand::SeedableRng;
+    let n = 1024usize;
+    eprintln!("profile one-hot n={n}");
+    let mut rng = ark_std::rand::rngs::StdRng::seed_from_u64(0xC0FFEE);
+    let khvc = Khvc::setup(n, &mut rng);
+    let delta = Fr::rand(&mut rng);
+    let blind = Fr::rand(&mut rng);
+    let t0 = Instant::now();
+    let (openings, msm, scalar) = khvc.open_one_hot_parts(0, delta, blind);
+    let total = ms(t0.elapsed());
+    assert_eq!(openings.len(), n);
+    emit_profile(rows, format!(
+        "profile,KHVC,{n},1,one_hot_total,{total:.4},{},same-run opening refresh",
+        48 * n
+    ));
+    emit_profile(rows, format!(
+        "profile,KHVC,{n},1,one_hot_msm,{:.4},0,target-slot interpolation and MSM",
+        ms(msm)
+    ));
+    emit_profile(rows, format!(
+        "profile,KHVC,{n},1,one_hot_scalar,{:.4},0,closed-form G1 updates of the other openings",
+        ms(scalar)
+    ));
+
+    eprintln!("profile fileup n={n} file=4096");
+    let mut rng = ark_std::rand::rngs::StdRng::seed_from_u64(99);
+    let pp = pargen(n, &mut rng);
+    let sk = keygen(&mut rng);
+    let files: Vec<Vec<u8>> = (0..n)
+        .map(|i| random_message(4096, 1000 + i as u64))
+        .collect();
+    let (mut client, mut repo) = store(&pp, &sk, &files, &mut rng);
+    let newf = random_message(4096, 42);
+    let (bytes, parts) =
+        file_up_parts(&pp, &sk, &mut client, &mut repo, 0, &newf, &mut rng).expect("profile fileup");
+    for (op, dur) in [
+        ("fileup_verify", parts.verify),
+        ("fileup_stage", parts.stage),
+        ("fileup_commit", parts.commit),
+        ("fileup_msm", parts.msm),
+        ("fileup_scalar", parts.scalar),
+        ("fileup_rise", parts.rise),
+    ] {
+        emit_profile(rows, format!(
+            "profile,KHVC-USS,{n},4096,{op},{:.4},{bytes},one 4KiB slot in an n=1024 repository",
+            ms(dur)
+        ));
+    }
+
+    let mut cases = vec![
+        (8usize, 4 * 1024),
+        (32, 4 * 1024),
+        (64, 1024 * 1024),
+    ];
+    if !smoke {
+        cases.push((8, 100 * 1024 * 1024));
+        cases.push((4, 1024 * 1024 * 1024));
+    }
+    for (nfiles, fsize) in cases {
+        eprintln!("profile refresh n={nfiles} file={fsize}");
+        let mut rng = ark_std::rand::rngs::StdRng::seed_from_u64(99);
+        let pp = pargen(nfiles, &mut rng);
+        let sk = keygen(&mut rng);
+        let files: Vec<Vec<u8>> = (0..nfiles)
+            .map(|i| random_message(fsize, 1000 + i as u64))
+            .collect();
+        let (client, repo) = store(&pp, &sk, &files, &mut rng);
+        drop(files);
+        let (_client2, repo2, rev_all, stored, verify) =
+            refresh_version(&pp, &sk, &client, &repo, &mut rng);
+        let new_bytes = repo_bytes(&repo2);
+        for (op, dur) in [
+            ("refresh_rev_all", rev_all),
+            ("refresh_store", stored),
+            ("refresh_verify", verify),
+        ] {
+            emit_profile(rows, format!(
+                "profile,KHVC-USS,{nfiles},{fsize},{op},{:.4},{new_bytes},local CPU; no network",
+                ms(dur)
+            ));
         }
     }
 }

@@ -147,17 +147,31 @@ impl Khvc {
     /// `Λ_j = Δ·(ω^i/n)·(W_i − W_j)/(ω^i − ω^j) + r·W_j` with precomputed `W_*`.
     /// Slot `i` is one synthetic division + MSM (still `O(n)` group ops, no FK20).
     pub fn open_one_hot(&self, i: usize, delta: Fr, r: Fr) -> Vec<Opening> {
+        self.open_one_hot_parts(i, delta, r).0
+    }
+
+    /// Target-slot time is coefficient interpolation, synthetic division, and one MSM.
+    /// Scalar time is the closed-form update of the other `n - 1` openings.
+    pub fn open_one_hot_parts(
+        &self,
+        i: usize,
+        delta: Fr,
+        r: Fr,
+    ) -> (Vec<Opening>, std::time::Duration, std::time::Duration) {
         assert!(i < self.n);
         let n_inv = Fr::from(self.n as u64).inverse().unwrap();
         let wi = self.omegas[i];
         let scale = delta * wi * n_inv;
         let wi_open = self.z_openings[i];
 
+        let t_msm = std::time::Instant::now();
         let mut values = vec![Fr::from(0u64); self.n];
         values[i] = delta;
         let coeffs = self.coeffs_of(&values, r);
         let open_i = Opening(self.open_coeffs(i, &coeffs, delta));
+        let msm = t_msm.elapsed();
 
+        let t_scalar = std::time::Instant::now();
         let mut out = Vec::with_capacity(self.n);
         for j in 0..self.n {
             if j == i {
@@ -168,7 +182,8 @@ impl Khvc {
             let partial = (wi_open - self.z_openings[j]) * denom;
             out.push(Opening(partial * scale + self.z_openings[j] * r));
         }
-        out
+        let scalar = t_scalar.elapsed();
+        (out, msm, scalar)
     }
 
     pub fn verify(&self, c: Commitment, value: Fr, i: usize, opening: Opening) -> bool {
